@@ -19,7 +19,7 @@ function createWrapper(tx: any) {
   )
 }
 
-function expectText(
+function expectSimpleRowText(
   wrapper: ReactWrapper<any, Readonly<{}>>,
   dataTest: string,
   text: string,
@@ -32,23 +32,27 @@ describe('XChainAccountCreateCommitSimple', () => {
     const wrapper = createWrapper(mockXChainAccountCreateCommit)
 
     // check XChainBridge parts
-    expectText(
+    expectSimpleRowText(
       wrapper,
       'locking-chain-door',
       'rGQLcxzT3Po9PsCk5Lj9uK7S1juThii9cR',
     )
     expect(wrapper.find(`[data-test="locking-chain-door"] a`)).toExist()
-    expectText(wrapper, 'locking-chain-issue', 'XRP')
-    expectText(
+    expectSimpleRowText(wrapper, 'locking-chain-issue', 'XRP')
+    expectSimpleRowText(
       wrapper,
       'issuing-chain-door',
       'rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh',
     )
     expect(wrapper.find(`[data-test="issuing-chain-door"] a`)).not.toExist()
-    expectText(wrapper, 'issuing-chain-issue', 'XRP')
+    expectSimpleRowText(wrapper, 'issuing-chain-issue', 'XRP')
 
-    expectText(wrapper, 'send', '\uE90010.00 XRP')
-    expectText(wrapper, 'destination', 'raFcdz1g8LWJDJWJE2ZKLRGdmUmsTyxaym')
+    expectSimpleRowText(wrapper, 'send', '\uE90010.00 XRP')
+    expectSimpleRowText(
+      wrapper,
+      'destination',
+      'raFcdz1g8LWJDJWJE2ZKLRGdmUmsTyxaym',
+    )
     expect(wrapper.find(`[data-test="destination"] a`)).not.toExist()
   })
 
@@ -58,23 +62,27 @@ describe('XChainAccountCreateCommitSimple', () => {
     )
 
     // check XChainBridge parts
-    expectText(
+    expectSimpleRowText(
       wrapper,
       'locking-chain-door',
       'rGQLcxzT3Po9PsCk5Lj9uK7S1juThii9cR',
     )
     expect(wrapper.find(`[data-test="locking-chain-door"] a`)).not.toExist()
-    expectText(wrapper, 'locking-chain-issue', 'XRP')
-    expectText(
+    expectSimpleRowText(wrapper, 'locking-chain-issue', 'XRP')
+    expectSimpleRowText(
       wrapper,
       'issuing-chain-door',
       'rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh',
     )
     expect(wrapper.find(`[data-test="issuing-chain-door"] a`)).not.toExist()
-    expectText(wrapper, 'issuing-chain-issue', 'XRP')
+    expectSimpleRowText(wrapper, 'issuing-chain-issue', 'XRP')
 
-    expectText(wrapper, 'send', '\uE9001,000.00 XRP')
-    expectText(wrapper, 'destination', 'raFcdz1g8LWJDJWJE2ZKLRGdmUmsTyxaym')
+    expectSimpleRowText(wrapper, 'send', '\uE9001,000.00 XRP')
+    expectSimpleRowText(
+      wrapper,
+      'destination',
+      'raFcdz1g8LWJDJWJE2ZKLRGdmUmsTyxaym',
+    )
     expect(wrapper.find(`[data-test="destination"] a`)).not.toExist()
   })
 })
